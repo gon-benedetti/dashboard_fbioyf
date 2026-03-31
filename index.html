@@ -130,6 +130,11 @@ table.cohorte-tbl td.cohorte-cell:hover{transform:scale(1.05);box-shadow:0 0 12p
   transform: scale(1.1);
   border-color: var(--teal);
 }
+
+/* ★ BOTONES EXPORT */
+.export-btn{background:rgba(75,191,191,.1);border:1px solid rgba(75,191,191,.2);border-radius:6px;padding:5px 12px;color:var(--teal);font-family:'Inter',sans-serif;font-size:10px;font-weight:600;cursor:pointer;transition:var(--tr);margin-left:8px}
+.export-btn:hover{background:rgba(75,191,191,.25);transform:translateY(-1px)}
+
 </style>
 </head>
 <body>
@@ -175,30 +180,30 @@ table.cohorte-tbl td.cohorte-cell:hover{transform:scale(1.05);box-shadow:0 0 12p
 <div class="kpi-g" id="kpiG"></div>
 
 <div class="row"><div class="card full">
-<div class="card-t">Evolución de Tasa de Aprobación por Año</div>
+<div class="card-t">Evolución de Tasa de Aprobación por Año <button class="export-btn" onclick="exportPNG('c1','Evolucion_Tasa_Aprobacion')">📷 PNG</button></div>
 <div class="card-sub"><span class="tag">📈 Tasa de Aprobación = MAX(Regulares, Promovidos) / Inscriptos</span></div>
 <div class="cc tall"><canvas id="c1"></canvas></div>
 </div></div>
 
 <div class="row">
-<div class="card"><div class="card-t">Tasa por Ciclo</div><div class="card-sub"><span class="tag">Básico vs Superior · Primera y Estructural</span></div><div class="cc"><canvas id="c2"></canvas></div><div style="margin-top:10px;font-size:10px;color:var(--txt2);font-style:italic;opacity:.7">⚠️ La Tasa Estructural puede distorsionarse al filtrar por Carrera (el denominador usa cohorte real de materias testigo comunes).</div></div>
-<div class="card"><div class="card-t">Tasa por Año del Plan</div><div class="card-sub"><span class="tag">Años 1 a 6</span></div><div class="cc"><canvas id="c3"></canvas></div><div style="margin-top:10px;font-size:10px;color:var(--txt2);font-style:italic;opacity:.7">⚠️ En años 1-2, la Tasa Estructural usa cohorte real como denominador. Filtrar por Carrera puede afectar este cálculo.</div></div>
+<div class="card"><div class="card-t">Tasa por Ciclo <button class="export-btn" onclick="exportPNG('c2','Tasa_por_Ciclo')">📷 PNG</button></div><div class="card-sub"><span class="tag">Básico vs Superior · Primera y Estructural</span></div><div class="cc"><canvas id="c2"></canvas></div><div style="margin-top:10px;font-size:10px;color:var(--txt2);font-style:italic;opacity:.7">⚠️ La Tasa Estructural puede distorsionarse al filtrar por Carrera (el denominador usa cohorte real de materias testigo comunes).</div></div>
+<div class="card"><div class="card-t">Tasa por Año del Plan <button class="export-btn" onclick="exportPNG('c3','Tasa_por_Año_Plan')">📷 PNG</button></div><div class="card-sub"><span class="tag">Años 1 a 6</span></div><div class="cc"><canvas id="c3"></canvas></div><div style="margin-top:10px;font-size:10px;color:var(--txt2);font-style:italic;opacity:.7">⚠️ En años 1-2, la Tasa Estructural usa cohorte real como denominador. Filtrar por Carrera puede afectar este cálculo.</div></div>
 </div>
 
 <div class="row">
-<div class="card"><div class="card-t">Tasa por Carrera</div><div class="card-sub"><span class="tag">Comparativa</span></div><div class="cc"><canvas id="c4"></canvas></div></div>
-<div class="card"><div class="card-t">Estudiantes por Carrera</div><div class="card-sub"><span class="tag">📐 Promedio de inscriptos por período académico</span></div>
+<div class="card"><div class="card-t">Tasa por Carrera <button class="export-btn" onclick="exportPNG('c4','Tasa_por_Carrera')">📷 PNG</button></div><div class="card-sub"><span class="tag">Comparativa</span></div><div class="cc"><canvas id="c4"></canvas></div></div>
+<div class="card"><div class="card-t">Estudiantes por Carrera <button class="export-btn" onclick="exportPNG('c5','Estudiantes_por_Carrera')">📷 PNG</button></div><div class="card-sub"><span class="tag">📐 Promedio de inscriptos por período académico</span></div>
 <div style="display:flex;align-items:center;gap:20px"><div class="cc" style="flex:1;height:300px"><canvas id="c5"></canvas></div><div class="leg-wrap" id="dLeg"></div></div>
 </div></div>
 
 <div class="row"><div class="card full">
-<div class="card-t">Evolución Tasa de Aprobación por Año del Plan</div>
+<div class="card-t">Evolución Tasa de Aprobación por Año del Plan <button class="export-btn" onclick="exportPNG('c6','Evolucion_por_Año_Plan')">📷 PNG</button></div>
 <div class="card-sub"><span class="tag">📊 Cada línea = un año del plan</span></div>
 <div class="cc tall"><canvas id="c6"></canvas></div>
 </div></div>
 
 <div class="cohorte-sec" id="cohorteSec">
-<div class="card-t">📋 Seguimiento de Cohortes</div>
+<div class="card-t">📋 Seguimiento de Cohortes <button class="export-btn" onclick="exportPNG('cCohorte','Cohortes')">📷 PNG</button></div>
 <div class="card-sub"><span class="tag">Trayectoria por año del plan a través de materias testigo · Requiere filtro de Carrera</span></div>
 <div class="cohorte-toggle-group" id="cohorteToggle">
   <button class="cohorte-toggle-btn active" data-metric="insc">Inscriptos</button>
@@ -214,6 +219,7 @@ table.cohorte-tbl td.cohorte-cell:hover{transform:scale(1.05);box-shadow:0 0 12p
 <div class="card-sub"><span class="tag">🏆 No electivas · ≥20 inscriptos acumulados</span></div>
 <div style="margin-bottom:12px;font-size:10px;color:var(--txt2);font-style:italic;opacity:.7">⚠️ La columna Tasa Estructural puede verse afectada al filtrar por Carrera.</div>
 <button class="r-toggle" id="rBtn">Ver tabla <span class="arr">▼</span></button>
+<button class="export-btn" onclick="exportCSV('ranking')">📥 CSV</button>
 <div class="r-wrap" id="rW"><div style="max-height:550px;overflow-y:auto">
 <table class="rt"><thead><tr><th>#</th><th>Asignatura</th><th>Ciclo</th><th>Año Plan</th><th>Inscriptos</th><th>Tasa de Aprobación</th><th>Tasa Estructural</th></tr></thead><tbody id="rBody"></tbody></table>
 </div></div></div>
@@ -222,6 +228,7 @@ table.cohorte-tbl td.cohorte-cell:hover{transform:scale(1.05);box-shadow:0 0 12p
 <div class="card-t">Datos Filtrados</div>
 <div class="card-sub"><span class="tag">📋 Todos los registros filtrados</span></div>
 <button class="r-toggle" id="dBtn">Ver datos <span class="arr">▼</span></button>
+<button class="export-btn" onclick="exportCSV('datos')">📥 CSV</button>
 <div style="margin-bottom:12px">
   <input type="text" id="dataSearch" placeholder="🔍 Buscar por asignatura, código..." 
     style="width:100%;max-width:400px;padding:9px 14px;background:var(--surf);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--txt);font-family:'Inter',sans-serif;font-size:13px;transition:var(--tr)"
@@ -889,9 +896,60 @@ document.getElementById('metricasBtn').addEventListener('click', function() {
   }
 });
 
+// ★ EXPORT PNG
+function exportPNG(chartId, filename) {
+  const chart = ch[chartId];
+  if (!chart) { alert('Gráfico no disponible'); return; }
+  const link = document.createElement('a');
+  link.download = filename + '.png';
+  link.href = chart.toBase64Image('image/png', 1);
+  link.click();
+}
+
+// ★ EXPORT CSV
+function exportCSV(type) {
+  let csv = '';
+  
+  if (type === 'ranking') {
+    csv = 'Posición,Asignatura,Ciclo,Año Plan,Inscriptos,Tasa Aprobación %,Tasa Estructural %\n';
+    const rows = document.querySelectorAll('#rBody tr');
+    rows.forEach((tr, i) => {
+      const cells = tr.querySelectorAll('td');
+      if (cells.length >= 7) {
+        const nombre = cells[1].textContent.trim().replace(/,/g, ';');
+        const ciclo = cells[2].textContent.trim();
+        const ap = cells[3].textContent.trim();
+        const insc = cells[4].textContent.trim().replace(/\./g, '');
+        const tasa = cells[5].textContent.trim().replace('%', '');
+        const te = cells[6].textContent.trim().replace('%', '');
+        csv += `${i+1},${nombre},${ciclo},${ap},${insc},${tasa},${te}\n`;
+      }
+    });
+  } else if (type === 'datos') {
+    csv = 'Año,Cuatrimestre,Asignatura,Código,Inscriptos,Regulares,Promovidos,Tasa %\n';
+    const rows = document.querySelectorAll('#dBody tr');
+    rows.forEach(tr => {
+      const cells = tr.querySelectorAll('td');
+      if (cells.length >= 8) {
+        const vals = [...cells].map(c => c.textContent.trim().replace(/,/g, ';').replace('%', ''));
+        csv += vals.join(',') + '\n';
+      }
+    });
+  }
+  
+  if (!csv) { alert('No hay datos para exportar'); return; }
+  
+  const BOM = '\uFEFF';
+  const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.download = type + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+  link.href = URL.createObjectURL(blob);
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
 // GO!
 render();
 </script>
 </body>
 </html>
-
